@@ -9,7 +9,7 @@ export async function api(path, options = {}) {
     // Concatenate with your existing /api prefix
     ...options,
     headers,
-    credentials: "same-origin", // Note: If it's cross-origin, this needs to change to "include"
+    credentials: "include", // Note: If it's cross-origin, this needs to change to "include"
   });
   // ...
 }

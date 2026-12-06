@@ -13,3 +13,9 @@ export async function api(path, options = {}) {
   });
   // ...
 }
+
+let onUnauthorized;
+
+export function setUnauthorizedHandler(handler) {
+  onUnauthorized = handler;
+}

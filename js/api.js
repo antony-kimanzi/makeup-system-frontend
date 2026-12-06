@@ -1,26 +1,15 @@
-let onUnauthorized;
-
-export function setUnauthorizedHandler(handler) {
-  onUnauthorized = handler;
-}
+// api.js
+// In development, VITE_API_BASE_URL is typically empty, using relative paths with Vite proxy
+// In production, it's the complete backend URL, for example https://your-backend.onrender.com
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
 export async function api(path, options = {}) {
-  const headers = new Headers(options.headers || {});
-  if (options.body && !headers.has("Content-Type")) {
-    headers.set("Content-Type", "application/json");
-  }
-  const response = await fetch(`/api${path}`, {
+  // ...
+  const response = await fetch(`${API_BASE_URL}/api${path}`, {
+    // Concatenate with your existing /api prefix
     ...options,
     headers,
-    credentials: "same-origin",
+    credentials: "same-origin", // Note: If it's cross-origin, this needs to change to "include"
   });
-  if (response.status === 204) return null;
-
-  const body = await response.json().catch(() => null);
-  if (!response.ok) {
-    if (response.status === 401) onUnauthorized?.();
-    throw new Error(body?.error || `The request failed (${response.status}).`);
-  }
-  return body;
+  // ...
 }
-
